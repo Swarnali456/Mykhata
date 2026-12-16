@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="MyKhata — a simple personal money and expense tracker.">
+  <title>MyKhata — Personal Money Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">₹</span><span>MyKhata</span></a>
+    <div class="top-actions"><span id="user-email" class="muted"></span><button id="logout-btn" class="btn btn-quiet hidden">Log out</button></div>
+  </header>
+
+  <main class="container">
+    <section id="auth-view" class="auth-card">
+      <div class="eyebrow">YOUR PERSONAL MONEY SPACE</div>
+      <h1>Keep your money in check.</h1>
+      <p class="muted">Track funds, everyday spending, budgets and savings in one simple khata.</p>
+      <div class="tabs"><button id="login-tab" class="tab active">Log in</button><button id="signup-tab" class="tab">Create account</button></div>
+      <form id="auth-form">
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters"></label>
+        <button class="btn btn-primary full" type="submit" id="auth-submit">Log in</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button id="google-btn" class="btn btn-outline full">Continue with Google</button>
+      <p id="auth-message" class="message" role="status"></p>
+      <p class="tiny muted">Your account is private. Each user can access only their own records.</p>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">PERSONAL FINANCE DASHBOARD</div><h1>Your money, organised.</h1><p class="muted">A clear view of what came in, what went out and what you're saving.</p></div><div class="month-chip" id="current-month"></div></div>
+      <div class="summary-grid">
+        <article class="summary-card"><span>Total funds added</span><strong id="total-income">₹0.00</strong></article>
+        <article class="summary-card"><span>Total expenses</span><strong id="total-expense">₹0.00</strong></article>
+        <article class="summary-card highlight"><span>Available balance</span><strong id="balance">₹0.00</strong></article>
+      </div>
+
+      <div class="main-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Add a transaction</h2><p class="muted">Record money received or spent.</p></div></div>
+          <form id="transaction-form" class="form-grid">
+            <label>Type<select id="tx-type"><option value="expense">Expense</option><option value="income">Money received</option></select></label>
+            <label>Amount (₹)<input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+            <label>Category<select id="tx-category"></select></label>
+            <label>Date<input id="tx-date" type="date" required></label>
+            <label class="wide">Description<input id="tx-note" maxlength="120" placeholder="e.g. Groceries, bus fare, pocket money"></label>
+            <button class="btn btn-primary wide" type="submit">Save transaction</button>
+          </form>
+          <p id="tx-message" class="message" role="status"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Monthly budget</h2><p class="muted">Set a spending limit for this month.</p></div></div>
+          <form id="budget-form" class="inline-form"><label class="grow">Budget amount (₹)<input id="budget-amount" type="number" min="1" step="0.01" required placeholder="e.g. 3000"></label><button class="btn btn-primary" type="submit">Save</button></form>
+          <div class="budget-numbers"><strong id="budget-spent">₹0.00 spent</strong><span id="budget-limit" class="muted">No budget set</span></div>
+          <div class="progress"><div id="budget-progress"></div></div>
+          <p id="budget-message" class="message" role="status"></p>
+          <div class="divider"></div>
+          <h2>Savings goal</h2>
+          <form id="goal-form" class="inline-form"><label class="grow">Goal name<input id="goal-name" maxlength="60" required placeholder="e.g. New headphones"></label><label class="grow">Target (₹)<input id="goal-target" type="number" min="1" step="0.01" required placeholder="Target amount"></label><button class="btn btn-primary" type="submit">Add</button></form>
+          <div id="goals-list" class="goals-list"><p class="muted tiny">No savings goals yet.</p></div>
+          <p id="goal-message" class="message" role="status"></p>
+        </section>
+      </div>
+
+      <section class="panel transactions-panel">
+        <div class="panel-heading wrap-heading"><div><h2>Recent transactions</h2><p class="muted">Your personal money record.</p></div><div class="filters"><input id="search-tx" type="search" placeholder="Search transactions"><select id="filter-type"><option value="all">All types</option><option value="income">Money received</option><option value="expense">Expenses</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th class="right">Amount</th><th></th></tr></thead><tbody id="transactions-body"><tr><td colspan="6" class="empty">No transactions yet. Add your first one above.</td></tr></tbody></table></div>
+      </section>
+      <p class="footer-note">MyKhata stores your records in your private Supabase account. Use the app responsibly and keep your login details safe.</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

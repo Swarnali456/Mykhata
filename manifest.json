@@ -1,0 +1,10 @@
+{
+  "name": "MyKhata — Personal Money Tracker",
+  "short_name": "MyKhata",
+  "description": "Track funds, expenses, budgets and savings.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#172554",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
